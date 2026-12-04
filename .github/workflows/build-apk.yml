@@ -1,0 +1,99 @@
+# Build APK Kembar otomatis di GitHub.
+# Hasilnya muncul di tab "Releases" repo, bisa langsung diunduh dari HP.
+#
+# Keamanan:
+# - Job "build" menjalankan kode pihak ketiga (engine NewBlackbox), jadi hanya diberi izin BACA.
+# - Job "release" yang punya izin tulis tidak menjalankan kode engine sama sekali.
+# - Semua action dikunci ke commit SHA.
+# - Engine dikunci ke commit yang sudah discan, dan fitur log-nya dimatikan lewat patch.
+name: Build APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions: {}
+
+env:
+  # Pin engine ke commit tertentu (isi dengan SHA commit NewBlackbox yang sudah kamu review).
+  # Commit ini sudah discan (5 Des 2026). Kosong = pakai versi terbaru (kurang aman).
+  NEWBLACKBOX_REF: "89b59836c66f173756a4ae258cf379a957649820"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+
+      - name: Install NDK
+        run: sdkmanager --install "ndk;29.0.13846066" || echo "NDK akan diunduh otomatis oleh Gradle"
+
+      - name: Pasang Kembar ke engine NewBlackbox
+        run: |
+          chmod +x setup_engine.sh
+          ./setup_engine.sh "$GITHUB_WORKSPACE/engine"
+
+      - name: Audit engine (commit & file biner bawaan)
+        working-directory: engine
+        run: |
+          echo "Commit engine: $(git rev-parse HEAD)"
+          echo "File biner yang ikut di repo engine (tidak di-compile dari source):"
+          find . -path ./.git -prune -o -type f \( -name '*.so' -o -name '*.jar' -o -name '*.aar' -o -name '*.dex' -o -name '*.apk' \) -print | grep -v '/gradle/wrapper/' || echo "(tidak ada)"
+
+      - name: Validasi Gradle wrapper engine
+        uses: gradle/actions/wrapper-validation@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        with:
+          min-wrapper-count: 1
+          allow-snapshots: false
+
+      - name: Build APK
+        working-directory: engine
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug --stacktrace
+          mkdir -p "$RUNNER_TEMP/out"
+          cp app/build/outputs/apk/debug/*.apk "$RUNNER_TEMP/out/Kembar-${GITHUB_RUN_NUMBER}.apk"
+          cd "$RUNNER_TEMP/out" && sha256sum ./*.apk | tee SHA256SUMS.txt
+
+      - name: Simpan sebagai artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: Kembar-apk
+          path: |
+            ${{ runner.temp }}/out/*.apk
+            ${{ runner.temp }}/out/SHA256SUMS.txt
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: Kembar-apk
+          path: out
+
+      - name: Terbitkan di Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${GITHUB_RUN_NUMBER}" out/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Kembar build ${GITHUB_RUN_NUMBER}" \
+            --notes "APK debug otomatis. Cek SHA256SUMS.txt sebelum install." \
+            --prerelease

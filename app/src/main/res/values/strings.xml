@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kembar</string>
+    <string name="pick_title">Pilih aplikasi</string>
+    <string name="add_clone">+ Tambah clone</string>
+    <string name="empty">Belum ada clone.\nKetuk \"+ Tambah clone\" untuk mulai.\n\nKetuk clone untuk membuka, tekan lama untuk menghapus.</string>
+    <string name="search_hint">Cari aplikasi…</string>
+    <string name="clone_title">%1$s (Clone %2$d)</string>
+    <string name="opening">Membuka %1$s…</string>
+    <string name="open_failed">Gagal membuka clone. Coba hapus lalu clone ulang.</string>
+    <string name="cloning">Meng-clone %1$s…</string>
+    <string name="clone_done">%1$s (Clone %2$d) siap dipakai</string>
+    <string name="clone_failed">Clone gagal</string>
+    <string name="clone_limit">Maksimal %1$d clone per aplikasi</string>
+    <string name="delete">Hapus</string>
+    <string name="delete_title">Hapus %1$s?</string>
+    <string name="delete_message">Semua data di clone ini (akun yang login, progres, file) akan hilang permanen. Aplikasi aslinya tidak terpengaruh.</string>
+</resources>

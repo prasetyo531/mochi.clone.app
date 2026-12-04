@@ -1,0 +1,39 @@
+// Modul aplikasi "Kembar" — UI clone di atas engine NewBlackbox.
+// Modul ini sengaja ditulis Java murni tanpa library AndroidX,
+// supaya cocok dengan konfigurasi Gradle apa pun di repo NewBlackbox.
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'id.pras.kembar'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'id.pras.kembar'
+        minSdk 24
+        // Engine virtualisasi biasanya lebih kompatibel dengan targetSdk rendah.
+        // Kalau ada masalah di Android 14/15, samakan dengan targetSdk modul demo NewBlackbox.
+        targetSdk 28
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // Nama modul engine. setup_engine.sh akan mengganti ini otomatis
+    // kalau nama modul core di NewBlackbox ternyata berbeda.
+    implementation project(':Bcore')
+}

@@ -1,0 +1,6 @@
+engine/
+.DS_Store
+*.iml
+.idea/
+build/
+local.properties
