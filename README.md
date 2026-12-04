@@ -8,7 +8,8 @@ Engine virtualisasinya memakai **[NewBlackbox](https://github.com/ALEX5402/NewBl
 
 - Pilih aplikasi terinstal (ada kolom pencarian), lalu clone.
 - Satu aplikasi bisa di-clone sampai 20 kali: Clone 1, Clone 2, dan seterusnya. Data tiap clone terpisah total.
-- Ketuk clone untuk membuka, tekan lama untuk menghapus.
+- Ketuk clone untuk membuka. Tekan lama untuk membuka menu: pasang/lepas Google Play Services di clone, atau hapus clone.
+- Saat pertama dibuka, Kembar meminta izin penyimpanan ("Akses semua file" di Android 11+). Izin ini wajib, karena tanpanya game di dalam clone gagal mengunduh data.
 
 ## Struktur
 
@@ -79,6 +80,13 @@ Tips: sebelum memasang Kembar, coba build demo bawaan NewBlackbox dulu. Kalau de
 - **GitHub Actions** sudah dikunci ke commit SHA. Job build hanya punya izin baca.
 - **Signature.** APK debug dari GitHub ditandatangani dengan kunci acak di setiap build. Jadi untuk update, versi lama harus di-uninstall dulu, dan data clone ikut hilang. Untuk pemakaian jangka panjang, buat keystore sendiri dan simpan di GitHub Secrets.
 - **Verifikasi.** Setiap release menyertakan `SHA256SUMS.txt`. Cocokkan dengan APK yang kamu unduh sebelum meng-install.
+
+## Tips untuk game (misalnya eFootball)
+
+1. Berikan izin "Akses semua file" untuk Kembar.
+2. Tekan lama clone, lalu pilih **Pasang Google Play Services**. Ini dibutuhkan untuk login Google dan untuk download data game.
+3. Pastikan ruang kosong cukup. Game besar bisa butuh beberapa GB **per clone**.
+4. Tutup clone, lalu buka lagi.
 
 ## Catatan penting
 

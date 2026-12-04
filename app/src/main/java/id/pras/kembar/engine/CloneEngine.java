@@ -90,6 +90,54 @@ public final class CloneEngine {
         }
     }
 
+    /** Apakah Google Play Services di HP ini bisa dipasang ke dalam clone. */
+    public static boolean isGmsSupported() {
+        try {
+            return BlackBoxCore.get().isSupportGms();
+        } catch (Throwable t) {
+            Log.e(TAG, "isSupportGms gagal", t);
+            return false;
+        }
+    }
+
+    /** Apakah Google Play Services sudah terpasang di user virtual ini. */
+    public static boolean isGmsInstalled(int userId) {
+        try {
+            return BlackBoxCore.get().isInstallGms(userId);
+        } catch (Throwable t) {
+            Log.e(TAG, "isInstallGms gagal", t);
+            return false;
+        }
+    }
+
+    /**
+     * Pasang Google Play Services ke user virtual ini (dibutuhkan untuk login Google,
+     * download data game, dll). Jalankan di background thread.
+     *
+     * @return null kalau sukses, atau pesan error kalau gagal.
+     */
+    public static String installGms(int userId) {
+        try {
+            ensureUser(userId);
+            var result = BlackBoxCore.get().installGms(userId);
+            if (result != null && result.success) return null;
+            return result == null ? "Engine tidak mengembalikan hasil" : String.valueOf(result.msg);
+        } catch (Throwable t) {
+            Log.e(TAG, "installGms gagal", t);
+            return t.getClass().getSimpleName() + ": " + t.getMessage();
+        }
+    }
+
+    /** Lepas Google Play Services dari user virtual ini. */
+    public static boolean uninstallGms(int userId) {
+        try {
+            return BlackBoxCore.get().uninstallGms(userId);
+        } catch (Throwable t) {
+            Log.e(TAG, "uninstallGms gagal", t);
+            return false;
+        }
+    }
+
     /** Hapus clone beserta seluruh datanya. */
     public static void uninstall(String packageName, int userId) {
         try {

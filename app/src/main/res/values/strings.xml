@@ -3,7 +3,7 @@
     <string name="app_name">Kembar</string>
     <string name="pick_title">Pilih aplikasi</string>
     <string name="add_clone">+ Tambah clone</string>
-    <string name="empty">Belum ada clone.\nKetuk \"+ Tambah clone\" untuk mulai.\n\nKetuk clone untuk membuka, tekan lama untuk menghapus.</string>
+    <string name="empty">Belum ada clone.\nKetuk \"+ Tambah clone\" untuk mulai.\n\nKetuk clone untuk membuka, tekan lama untuk opsi lain.</string>
     <string name="search_hint">Cari aplikasi…</string>
     <string name="clone_title">%1$s (Clone %2$d)</string>
     <string name="opening">Membuka %1$s…</string>
@@ -15,4 +15,19 @@
     <string name="delete">Hapus</string>
     <string name="delete_title">Hapus %1$s?</string>
     <string name="delete_message">Semua data di clone ini (akun yang login, progres, file) akan hilang permanen. Aplikasi aslinya tidak terpengaruh.</string>
+    <string name="storage_title">Izin penyimpanan dibutuhkan</string>
+    <string name="storage_message">Aplikasi yang di-clone (misalnya game) perlu menyimpan dan mengunduh data. Aktifkan \"Izinkan akses untuk mengelola semua file\" untuk Kembar di layar berikutnya.\n\nTanpa izin ini, game biasanya gagal mengunduh data (\"Download Failed\").</string>
+    <string name="storage_denied">Izin penyimpanan ditolak. Aktifkan di Pengaturan → Izin → File dan media.</string>
+    <string name="later">Nanti</string>
+    <string name="open_settings">Buka Pengaturan</string>
+    <string name="delete_clone">Hapus clone</string>
+    <string name="gms_install">Pasang Google Play Services</string>
+    <string name="gms_uninstall">Lepas Google Play Services</string>
+    <string name="gms_unsupported">Google Play Services tidak didukung di HP ini</string>
+    <string name="gms_installing">Memasang Google Play Services…</string>
+    <string name="gms_removing">Melepas Google Play Services…</string>
+    <string name="gms_installed">Google Play Services terpasang. Tutup lalu buka ulang clone.</string>
+    <string name="gms_removed">Google Play Services dilepas</string>
+    <string name="gms_failed">Gagal memasang Google Play Services</string>
+    <string name="gms_remove_failed">Google Play Services gagal dilepas</string>
 </resources>
